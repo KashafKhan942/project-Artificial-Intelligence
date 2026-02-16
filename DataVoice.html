@@ -1,0 +1,40 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Speech Recognition</title>
+</head>
+<body>
+
+<button id="start" onclick="startRecognition()">Start Recognition</button>
+<button id="end" onclick="stopRecognition()">Stop Recognition</button>
+
+<p id="output"></p>
+
+<script>
+    const output = document.getElementById('output');
+    let recognition;
+
+    function startRecognition() {
+        recognition = new webkitSpeechRecognition();
+        recognition.continuous = true;
+        recognition.interimResults = false;
+        recognition.lang = "en";
+
+        recognition.onresult = (event) => {
+            const transcript = event.results[event.resultIndex][0].transcript;
+            output.innerHTML = transcript;
+        };
+
+        recognition.start();
+    }
+
+    function stopRecognition() {
+        if (recognition) {
+            recognition.stop();
+        }
+    }
+</script>
+
+</body>
+</html>
